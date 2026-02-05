@@ -22,6 +22,7 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+src/__pycache__/
 
 # uv
 .venv/
