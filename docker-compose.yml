@@ -6,12 +6,19 @@ services:
     container_name: strands-agent
     ports:
       - "8080:8080"
+    volumes:
+      - ./src:/app/src
     environment:
       # AWS Bedrock credentials
       - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
       - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
       - AWS_REGION=${AWS_REGION:-ap-northeast-1}
       - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-ap-northeast-1}
+      # MCP - Notion
+      - NOTION_API_KEY=${NOTION_API_KEY}
+      # MCP - Slack
+      - SLACK_BOT_TOKEN=${SLACK_BOT_TOKEN}
+      - SLACK_TEAM_ID=${SLACK_TEAM_ID}
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/ping"]

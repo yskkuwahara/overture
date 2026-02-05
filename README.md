@@ -74,6 +74,15 @@ curl -X POST http://localhost:8080/invocations \
 - `docker-compose.yml`: 環境変数やポート設定を変更
 - `pyproject.toml`: 依存関係を追加
 
+## MCP (Model Context Protocol) 設定
+
+NotionとSlackのMCPサーバーが設定されています。詳細は[MCP_SETUP.md](./MCP_SETUP.md)を参照してください。
+
+### 必要な環境変数
+- `NOTION_API_KEY`: Notion Integration Token
+- `SLACK_BOT_TOKEN`: Slack Bot User OAuth Token
+- `SLACK_TEAM_ID`: Slack Workspace ID
+
 ## トラブルシューティング
 
 コンテナが起動しない場合：

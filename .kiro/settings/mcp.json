@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "notion": {
+      "command": "uvx",
+      "args": ["mcp-server-notion"],
+      "env": {
+        "NOTION_API_KEY": "${NOTION_API_KEY}"
+      },
+      "disabled": false,
+      "autoApprove": []
+    },
+    "slack": {
+      "command": "uvx",
+      "args": ["mcp-server-slack"],
+      "env": {
+        "SLACK_BOT_TOKEN": "${SLACK_BOT_TOKEN}",
+        "SLACK_TEAM_ID": "${SLACK_TEAM_ID}"
+      },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

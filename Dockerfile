@@ -9,11 +9,8 @@ COPY pyproject.toml ./
 # Install dependencies without building the project
 RUN uv pip install --system -r pyproject.toml
 
-# Copy agent file
-COPY agent.py ./
-
 # Expose port
 EXPOSE 8080
 
-# Run application
-CMD ["python", "agent.py"]
+# Run application (use MCP version)
+CMD ["python", "src/agent_with_mcp.py"]
